@@ -1,0 +1,186 @@
+/* BDS/Sales CRM token baseline (bds-sales-crm.tokens.css) adapted for this app.
+   Three layers: primitive (raw values only), semantic (meaning, light + dark),
+   component (UI elements). Styles consume semantic/component tokens only. */
+
+/* ---- Primitive layer: the only raw values ---- */
+:root {
+  --sf-space-1: 4px; --sf-space-2: 8px; --sf-space-3: 12px; --sf-space-4: 16px; --sf-space-5: 24px; --sf-space-6: 32px;
+  --sf-radius-sm: 6px; --sf-radius-md: 10px; --sf-radius-lg: 14px;
+  --sf-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --sf-shadow-md: 0 4px 12px rgb(15 23 42 / 0.08);
+  --sf-font-stack: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --sf-text-xs: 12px; --sf-text-sm: 14px; --sf-text-md: 16px; --sf-text-lg: 20px; --sf-text-xl: 28px;
+}
+
+/* ---- Semantic layer: light ---- */
+:root[data-theme='light'] {
+  --color-sf-bg-base: #f6f8fb;
+  --color-sf-bg-surface: #ffffff;
+  --color-sf-bg-surface-hover: #f1f5f9;
+  --color-sf-fg-primary: #172033;
+  --color-sf-fg-secondary: #667085;
+  --color-sf-border-primary: #e5e7eb;
+  --color-sf-bg-brand-subtle: #eef4ff;
+  --color-sf-fg-brand-primary: #175cd3;
+  --color-sf-fg-success-primary: #067647;
+  --color-sf-bg-success-primary: #ecfdf3;
+  --color-sf-fg-warning-primary: #b54708;
+  --color-sf-bg-warning-primary: #fffaeb;
+  --color-sf-fg-danger-primary: #b42318;
+  --color-sf-bg-danger-primary: #fef3f2;
+  --color-sf-fg-info-primary: #175cd3;
+  --color-sf-bg-info-primary: #eff8ff;
+  --color-sf-fg-neutral-primary: #475467;
+  --color-sf-bg-neutral-primary: #f8fafc;
+  --app-focus-ring: #175cd3;
+  --app-card-bg: #ffffff;
+  --app-card-border: #e5e7eb;
+  --app-card-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
+  --app-nav-active-bg: #eef4ff;
+  --app-nav-active-fg: #175cd3;
+  --app-shell-bg: #f6f8fb;
+  --app-filter-gap: 50px;
+  --app-filter-field-period: 230px;
+  --app-filter-field-select: 200px;
+  --app-filter-field-wide: 320px;
+  --app-filter-chip-bg: #f1f5f9;
+  --app-filter-chip-fg: #172033;
+  --app-filter-chip-border: #cbd5e1;
+  --app-filter-chip-radius: 999px;
+  --app-filter-reset-fg: #172033;
+  --app-filter-reset-border: #cbd5e1;
+  --app-kpi-content-inset-inline: 16px;
+  --app-kpi-icon-size: 40px;
+  --app-kpi-icon-inset: 8px;
+  --app-kpi-icon-title-offset: 22px;
+  --app-kpi-min-height: 96px;
+}
+
+/* ---- Semantic layer: dark ---- */
+:root[data-theme='dark'] {
+  --color-sf-bg-base: #020617;
+  --color-sf-bg-surface: #0f172a;
+  --color-sf-bg-surface-hover: #1e293b;
+  --color-sf-fg-primary: #f8fafc;
+  --color-sf-fg-secondary: #94a3b8;
+  --color-sf-border-primary: #282f3c;
+  --color-sf-bg-brand-subtle: #172554;
+  --color-sf-fg-brand-primary: #60a5fa;
+  --color-sf-fg-success-primary: #4ade80;
+  --color-sf-bg-success-primary: #052e1a;
+  --color-sf-fg-warning-primary: #fbbf24;
+  --color-sf-bg-warning-primary: #2a2005;
+  --color-sf-fg-danger-primary: #fca5a5;
+  --color-sf-bg-danger-primary: #3b0d0b;
+  --color-sf-fg-info-primary: #93c5fd;
+  --color-sf-bg-info-primary: #0b2138;
+  --color-sf-fg-neutral-primary: #cbd5e1;
+  --color-sf-bg-neutral-primary: #1e293b;
+  --app-focus-ring: #60a5fa;
+  --app-card-bg: #0f172a;
+  --app-card-border: #282f3c;
+  --app-card-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+  --app-nav-active-bg: #172554;
+  --app-nav-active-fg: #60a5fa;
+  --app-shell-bg: #020617;
+  --app-filter-gap: 50px;
+  --app-filter-field-period: 230px;
+  --app-filter-field-select: 200px;
+  --app-filter-field-wide: 320px;
+  --app-filter-chip-bg: #1e293b;
+  --app-filter-chip-fg: #f8fafc;
+  --app-filter-chip-border: #475569;
+  --app-filter-chip-radius: 999px;
+  --app-filter-reset-fg: #f8fafc;
+  --app-filter-reset-border: #475569;
+  --app-kpi-content-inset-inline: 16px;
+  --app-kpi-icon-size: 40px;
+  --app-kpi-icon-inset: 8px;
+  --app-kpi-icon-title-offset: 22px;
+  --app-kpi-min-height: 96px;
+}
+
+/* ---- Component layer ---- */
+/* The Syncfusion Tailwind 3 theme's primary is indigo; map its accent variables to the
+   app brand tones so focus rings, selections and the pager follow the app in both themes. */
+:root[data-theme='light'] {
+  --color-sf-primary: #175cd3;
+  --color-sf-primary-bg-color: #eef4ff;
+  --color-sf-primary-border-color: #175cd3;
+  --color-sf-primary-outline: #175cd3;
+  --color-sf-primary-dark: #124ab0;
+  --color-sf-primary-darker: #0e3a8a;
+  --color-sf-primary-light: #4c8bef;
+  --color-sf-primary-lighter: #a8c9f9;
+  --color-sf-primary-hover: #124ab0;
+  --color-sf-primary-focus: #0e3a8a;
+  --color-sf-primary-pressed: #0e3a8a;
+  --color-sf-primary-disabled: #94a3b8;
+}
+:root[data-theme='dark'] {
+  --color-sf-primary: #60a5fa;
+  --color-sf-primary-bg-color: #172554;
+  --color-sf-primary-border-color: #60a5fa;
+  --color-sf-primary-outline: #60a5fa;
+  --color-sf-primary-dark: #3b82f6;
+  --color-sf-primary-darker: #2563eb;
+  --color-sf-primary-light: #93c5fd;
+  --color-sf-primary-lighter: #1e3a6e;
+  --color-sf-primary-hover: #93c5fd;
+  --color-sf-primary-focus: #93c5fd;
+  --color-sf-primary-pressed: #3b82f6;
+  --color-sf-primary-disabled: #475569;
+}
+/* These need to outrank the theme bundle's own :root rules, which load later. */
+:root[data-theme='light'] .e-control, :root[data-theme='dark'] .e-control { --color-sf-primary-bg-color: var(--color-sf-primary-bg-color); }
+
+/* KPI Card (Syncfusion Card pattern): compact left inset, semantic icon on the title
+   line. The theme's caption is a column (specificity beats a shorter rule), so this
+   selector sets a row and centers the icon on the title. */
+.kpi-card.e-card { min-height: var(--app-kpi-min-height); }
+.kpi-card.e-card > .e-card-header {
+  display: flex; flex-direction: row; align-items: center; justify-content: flex-start;
+  border-bottom: 0;
+  padding-block: var(--app-kpi-icon-title-offset) 0;
+  padding-inline: var(--app-kpi-content-inset-inline);
+}
+.kpi-card.e-card .e-card-header .e-card-header-caption {
+  display: flex; flex-direction: row; align-items: center; justify-content: flex-start;
+  align-self: center; flex: 1; width: 100%; gap: var(--sf-space-3); padding: 0; overflow: visible;
+}
+.kpi-card.e-card .e-card-header .e-card-header-caption .e-card-header-title {
+  font-size: var(--sf-text-xs); font-weight: 600; line-height: 1.4;
+  color: var(--color-sf-fg-secondary); margin: 0;
+}
+.kpi-card .e-card-content { padding-inline: var(--app-kpi-content-inset-inline); padding-block: var(--sf-space-2) var(--sf-space-3); }
+/* A large KPI value in a <p> is cut by the theme's 20px line; a div with its own line height is safe. */
+.kpi-value { font-size: var(--sf-text-xl); font-weight: 700; line-height: 1.2; color: var(--color-sf-fg-primary); }
+.kpi-note { font-size: var(--sf-text-xs); color: var(--color-sf-fg-secondary); margin-top: var(--sf-space-1); }
+/* Same flex line as the title: the icon's center matches the header text. */
+.kpi-icon {
+  margin-inline-start: auto; flex: 0 0 auto;
+  width: var(--app-kpi-icon-size); height: var(--app-kpi-icon-size); border-radius: var(--sf-radius-sm);
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--kpi-icon-bg, var(--color-sf-bg-neutral-primary));
+  color: var(--kpi-icon-fg, var(--color-sf-fg-neutral-primary));
+}
+.kpi-icon--success { --kpi-icon-bg: var(--color-sf-bg-success-primary); --kpi-icon-fg: var(--color-sf-fg-success-primary); }
+.kpi-icon--warning { --kpi-icon-bg: var(--color-sf-bg-warning-primary); --kpi-icon-fg: var(--color-sf-fg-warning-primary); }
+.kpi-icon--danger  { --kpi-icon-bg: var(--color-sf-bg-danger-primary);  --kpi-icon-fg: var(--color-sf-fg-danger-primary); }
+.kpi-icon--info    { --kpi-icon-bg: var(--color-sf-bg-info-primary);    --kpi-icon-fg: var(--color-sf-fg-info-primary); }
+.kpi-icon--neutral { --kpi-icon-bg: var(--color-sf-bg-neutral-primary); --kpi-icon-fg: var(--color-sf-fg-neutral-primary); }
+
+/* A display-only or panel Card: no hover tint, no pressed border (the theme draws one
+   for .e-card:active while any control inside is pressed). */
+.panel-card.e-card:hover, .panel-card.e-card:active,
+.kpi-card.e-card:hover, .kpi-card.e-card:active { background: var(--app-card-bg); border-color: var(--app-card-border); }
+.panel-card.e-card > .e-card-header-title { font-size: var(--sf-text-sm); font-weight: 650; }
+
+/* Actionable KPI card: the whole surface is the one action. */
+.kpi-card--action { cursor: pointer; }
+.kpi-card--action:hover { border-color: var(--color-sf-fg-brand-primary); box-shadow: var(--sf-shadow-md); }
+.kpi-card--action:focus-visible { outline: 2px solid var(--app-focus-ring); outline-offset: 2px; }
+
+/* Everything clickable shows the pointer (Tailwind preflight sets button to default). */
+button:not(:disabled), [role='button']:not(:disabled), a[href], summary, label[for] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }

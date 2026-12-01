@@ -1,0 +1,50 @@
+{
+  "name": "utilities-outage-response-react",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && node scripts/precompress.mjs",
+    "build:azure": "npm run build",
+    "preview": "node server.mjs",
+    "start": "node server.mjs",
+    "test": "node --test --experimental-strip-types tests/*.test.ts",
+    "test:browser": "node browser-check.mjs",
+    "evidence": "node run-evidence.mjs"
+  },
+  "dependencies": {
+    "@syncfusion/ej2-cldr-data": "35.1.37",
+    "@syncfusion/ej2-react-buttons": "35.1.37",
+    "@syncfusion/ej2-react-calendars": "35.1.37",
+    "@syncfusion/ej2-react-charts": "35.1.37",
+    "@syncfusion/ej2-react-dropdowns": "35.1.37",
+    "@syncfusion/ej2-react-gantt": "35.1.37",
+    "@syncfusion/ej2-react-grids": "35.1.37",
+    "@syncfusion/ej2-react-interactive-chat": "35.1.37",
+    "@syncfusion/ej2-react-kanban": "35.1.37",
+    "@syncfusion/ej2-react-lists": "35.1.37",
+    "@syncfusion/ej2-react-maps": "35.1.37",
+    "@syncfusion/ej2-react-navigations": "35.1.37",
+    "@syncfusion/ej2-react-notifications": "35.1.37",
+    "@syncfusion/ej2-react-popups": "35.1.37",
+    "@syncfusion/ej2-react-schedule": "35.1.37",
+    "@syncfusion/ej2-tailwind3-dark-theme": "^35.1.37",
+    "@syncfusion/ej2-tailwind3-theme": "^35.1.37",
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.1",
+    "@tailwindcss/vite": "4.3.3",
+    "@types/node": "^26.6.6",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.7"
+  }
+}

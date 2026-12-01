@@ -1,0 +1,312 @@
+/* App layout utilities. Component styles live beside their components; tokens above. */
+@import 'tailwindcss';
+
+/* The theme bundles are switched by the provider: the new bundle loads off-screen
+   first, then the old link is removed, so no control renders unstyled mid-switch.
+   The stylesheet link the startup frame waits on carries this id. */
+
+.app-page { display: grid; width: 100%; min-width: 0; max-width: 100%; gap: var(--sf-space-5);
+  /* Rows keep their natural heights: without align-content: start the grid's default
+     stretch behaviour inflates every section to fill the reserved first screen. */
+  align-content: start;
+  /* Reserve the first screen until the themed controls mount, so the swap from the
+     loading skeleton to the full page is not a viewport-sized layout shift. */
+  min-height: calc(100dvh - var(--app-shell-header-height, 64px) - 48px); }
+.app-page__header { display: flex; align-items: baseline; justify-content: space-between; gap: var(--sf-space-3); flex-wrap: wrap; }
+.app-page__title { margin: 0; font-size: var(--sf-text-lg); font-weight: 700; color: var(--color-sf-fg-primary); }
+.app-page__intro { margin: 0; font-size: var(--sf-text-sm); color: var(--color-sf-fg-secondary); }
+
+/* KPI row and report grid: one column grid shared by cards and panels (chart spans
+   three columns, the brief one; single column below the shell's breakpoint). */
+.report-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sf-space-5); }
+.report-grid > .span-3 { grid-column: span 3; }
+@media (max-width: 1279px) { .report-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .report-grid > .span-3 { grid-column: span 2; } }
+@media (max-width: 767px)  { .report-grid { grid-template-columns: minmax(0, 1fr); } .report-grid > .span-3 { grid-column: span 1; } }
+/* The cause pie is not a quarter-column. On a wide window it keeps a column wide
+   enough for the circle and the bottom legend. Below that, it takes the full row
+   so it is not left in the empty half beside the trend. */
+.report-grid--charts { grid-template-columns: minmax(0, 1fr) minmax(360px, 440px); }
+.report-grid--charts > .span-3 { grid-column: 1; }
+.report-grid--charts > .cause-chart { grid-column: 2; min-width: 0; }
+@media (max-width: 1279px) {
+  .report-grid--charts { grid-template-columns: minmax(0, 1fr); }
+  .report-grid--charts > .span-3,
+  .report-grid--charts > .cause-chart { grid-column: 1 / -1; }
+}
+
+.status-badge { display: inline-flex; align-items: center; gap: 4px; border-radius: 999px; padding: 2px 10px; font-size: var(--sf-text-xs); font-weight: 650; }
+.status-badge--success { background: var(--color-sf-bg-success-primary); color: var(--color-sf-fg-success-primary); }
+.status-badge--warning { background: var(--color-sf-bg-warning-primary); color: var(--color-sf-fg-warning-primary); }
+.status-badge--danger  { background: var(--color-sf-bg-danger-primary);  color: var(--color-sf-fg-danger-primary); }
+.status-badge--info    { background: var(--color-sf-bg-info-primary);    color: var(--color-sf-fg-info-primary); }
+.status-badge--neutral { background: var(--color-sf-bg-neutral-primary); color: var(--color-sf-fg-neutral-primary); }
+
+/* Map panel: the map is as tall as the list beside it, and fills its card. */
+.map-layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: var(--sf-space-4); }
+@media (max-width: 1023px) { .map-layout { grid-template-columns: minmax(0, 1fr); } }
+.map-layout .e-maps { background: transparent; }
+/* The map's own wrapper is the grid column, so the map element and its container
+   have the same width at every sidebar state. */
+.map-layout__map { min-width: 0; }
+
+/* Communications feed list. The theme forces every descendant of .e-text-content
+   to inline-block and clips .e-list-text to one line, so a template's badges and
+   its message share a line. !important is required: those rules are unlayered. */
+.comm-feed.e-listview .e-list-item {
+  height: auto !important; line-height: normal; min-height: 44px;
+  border-block-end: 1px solid var(--color-sf-border-primary);
+  padding-block: var(--sf-space-2); padding-inline: var(--sf-space-3);
+}
+.comm-feed.e-listview .e-text-content,
+.comm-feed.e-listview .e-list-text {
+  height: auto !important; display: block !important; width: 100%;
+  overflow: visible; white-space: normal !important; text-overflow: clip;
+}
+.comm-feed.e-listview .comm-entry {
+  display: grid !important; gap: var(--sf-space-2); width: 100%;
+}
+.comm-feed.e-listview .comm-entry__head {
+  display: flex !important; flex-wrap: wrap; align-items: center;
+  gap: var(--sf-space-2); width: 100%;
+}
+.comm-feed.e-listview .comm-entry__head > * { display: inline-flex !important; }
+.comm-feed.e-listview .comm-entry__meta {
+  display: inline-flex !important;
+  font-size: var(--sf-text-xs); color: var(--color-sf-fg-secondary);
+}
+.comm-feed.e-listview .comm-entry__text {
+  display: block !important; width: 100%; margin: 0; white-space: normal !important;
+  font-size: var(--sf-text-sm); line-height: 1.5; color: var(--color-sf-fg-primary);
+}
+
+/* Outages tabs. The Tailwind 3 theme paints the active item with
+   --color-sf-primary-bg-color, which this app uses as a pale wash, so the
+   selected header would match the bar. The brand primary is the active mark. */
+.outages-tabs.e-tab .e-tab-header {
+  border-bottom: 1px solid var(--color-sf-border-primary);
+}
+.outages-tabs.e-tab .e-tab-header .e-toolbar-item .e-tab-text {
+  color: var(--color-sf-fg-secondary);
+  font-weight: 600;
+}
+.outages-tabs.e-tab .e-tab-header .e-toolbar-item.e-active .e-tab-text,
+.outages-tabs.e-tab .e-tab-header .e-toolbar-item.e-active .e-tab-icon,
+.outages-tabs.e-tab .e-tab-header .e-toolbar-item.e-active .e-tab-wrap:hover .e-tab-text,
+.outages-tabs.e-tab .e-tab-header .e-toolbar-item.e-active .e-tab-wrap:hover .e-tab-icon {
+  color: var(--color-sf-primary);
+}
+.outages-tabs.e-tab .e-tab-header .e-toolbar-item.e-active .e-text-wrap::before {
+  border: 0;
+  border-bottom: 2px solid var(--color-sf-primary);
+  height: 0;
+  background: transparent;
+  bottom: 0;
+}
+.outages-tabs.e-tab .e-tab-header .e-indicator {
+  background: var(--color-sf-primary);
+}
+
+/* Kanban incident card. A card template replaces the header and content, so the
+   inset lives on the template. Each line wraps inside a narrow column. */
+.incident-entry { display: grid; gap: var(--sf-space-2); min-width: 0; }
+.incident-entry__badges { display: flex; flex-wrap: wrap; gap: var(--sf-space-2); max-width: 100%; }
+.incident-entry__label,
+.incident-entry__customers,
+.incident-entry__meta,
+.incident-entry__note {
+  display: block; min-width: 0; margin: 0; white-space: normal; overflow-wrap: anywhere;
+}
+.incident-entry__label { font-size: var(--sf-text-sm); font-weight: 650; line-height: 1.4; color: var(--color-sf-fg-primary); }
+.incident-entry__customers { font-size: var(--sf-text-sm); font-weight: 650; line-height: 1.4; color: var(--color-sf-fg-primary); }
+.incident-entry__meta { font-size: var(--sf-text-xs); line-height: 1.4; color: var(--color-sf-fg-secondary); }
+.incident-entry__note { font-size: var(--sf-text-xs); line-height: 1.5; color: var(--color-sf-fg-secondary); }
+.track-btn.e-btn { white-space: nowrap; }
+.e-kanban .e-card.e-template { height: auto; line-height: normal; overflow: hidden; }
+.e-kanban .e-card .incident-entry { padding-block: var(--sf-space-2); padding-inline: var(--sf-space-3); }
+/* A narrow window keeps each column wide enough to read a card. The board
+   scrolls sideways. The device layout already sizes its own columns. The page
+   itself stays inside the shell, so a wide grid or board cannot stretch the
+   reporting bar. */
+@media (max-width: 1279px) {
+  .app-page, .app-page > * { min-width: 0; max-width: 100%; }
+  .outage-kanban-card .e-kanban:not(.e-device) > .e-kanban-header,
+  .outage-kanban-card .e-kanban:not(.e-device) > .e-kanban-header > div,
+  .outage-kanban-card .e-kanban:not(.e-device) > .e-kanban-content {
+    width: 100%;
+    max-width: 100%;
+  }
+  .outage-kanban-card .e-kanban:not(.e-device) > .e-kanban-header > div { overflow: hidden; }
+  .outage-kanban-card .e-kanban:not(.e-device) > .e-kanban-content { overflow-x: auto; }
+  .outage-kanban-card .e-kanban:not(.e-device) > .e-kanban-header .e-kanban-table,
+  .outage-kanban-card .e-kanban:not(.e-device) > .e-kanban-content .e-kanban-table {
+    width: max-content;
+    min-width: 100%;
+  }
+  .outage-kanban-card .e-kanban:not(.e-device) col:not(.e-collapsed) { width: min(320px, 80vw); }
+}
+
+/* Operational communications feed: badge row, then the message on its own line.
+   Layout rules live with .feed-list.e-listview above so they beat the theme. */
+
+/* AI drawer surface. */
+.ai-drawer { position: fixed; inset-block-end: 88px; inset-inline-end: var(--sf-space-5); width: min(420px, calc(100vw - 32px)); z-index: 1200;
+  display: flex; flex-direction: column; border-radius: var(--sf-radius-lg); border: 1px solid var(--app-card-border);
+  background: var(--app-card-bg); box-shadow: var(--sf-shadow-md); overflow: hidden; }
+.ai-drawer__header { display: flex; align-items: center; justify-content: space-between; gap: var(--sf-space-2); padding: var(--sf-space-3) var(--sf-space-4); border-block-end: 1px solid var(--color-sf-border-primary); }
+.ai-drawer__title { font-weight: 650; font-size: var(--sf-text-sm); margin: 0; }
+.ai-drawer__note { font-size: var(--sf-text-xs); color: var(--color-sf-fg-secondary); margin: 0; }
+.ai-drawer .e-aiassistview { height: min(420px, 60dvh); }
+
+.app-fab.e-fab.e-btn {
+  position: fixed;
+  top: auto;
+  left: auto;
+  right: var(--sf-space-5);
+  bottom: var(--sf-space-5);
+  z-index: 1190;
+}
+/* The theme's primary fill reads the control's own accent variable, which does not
+   resolve on this button, so the FAB stays the page colour. Paint it with the brand
+   primary and keep the icon readable on that fill. */
+:root[data-theme='light'] .app-fab.e-fab.e-btn,
+:root[data-theme='light'] .app-fab.e-fab.e-btn:hover,
+:root[data-theme='light'] .app-fab.e-fab.e-btn:focus,
+:root[data-theme='light'] .app-fab.e-fab.e-btn:active {
+  background: var(--color-sf-primary);
+  border-color: var(--color-sf-primary);
+  color: #ffffff;
+}
+:root[data-theme='light'] .app-fab.e-fab.e-btn:hover,
+:root[data-theme='light'] .app-fab.e-fab.e-btn:active {
+  background: var(--color-sf-primary-hover);
+  border-color: var(--color-sf-primary-hover);
+}
+:root[data-theme='dark'] .app-fab.e-fab.e-btn,
+:root[data-theme='dark'] .app-fab.e-fab.e-btn:hover,
+:root[data-theme='dark'] .app-fab.e-fab.e-btn:focus,
+:root[data-theme='dark'] .app-fab.e-fab.e-btn:active {
+  background: var(--color-sf-primary);
+  border-color: var(--color-sf-primary);
+  color: #172033;
+}
+.app-fab.e-fab.e-btn .e-btn-icon { color: inherit; }
+
+/* A mouse click must not leave a focus ring or selection border: rings show for
+   :focus-visible only (grid cells, legend items, toolbar buttons, gantt cells). */
+.e-grid .e-row .e-rowcell:focus, .e-chart-legend .e-chart-legend-item:focus,
+.e-gantt .e-rowcell:focus, .e-gantt .e-headercell:focus,
+.e-schedule .e-schedule-toolbar .e-tbar-btn:focus, .e-toolbar .e-tbar-btn:focus { outline: none; }
+.e-grid .e-row .e-rowcell:focus-visible, .e-chart-legend .e-chart-legend-item:focus-visible,
+.e-gantt .e-rowcell:focus-visible, .e-toolbar .e-tbar-btn:focus-visible { outline: 2px solid var(--app-focus-ring) !important; outline-offset: -1px; }
+.e-grid .e-row .e-cellfocus { box-shadow: none !important; }
+/* Gantt's inner grid keeps its own selection visuals for pointer use only. */
+.e-gantt .e-grid .e-row .e-rowcell:focus, .e-gantt .e-grid .e-row.e-focused:not(:focus-visible) .e-rowcell { box-shadow: none !important; outline: none; }
+/* Toolbar buttons inside a card: pressed state must not restyle the card border. */
+.e-card .e-tbar-btn:active, .e-card .e-btn:active { outline: none; box-shadow: none; }
+
+/* Scheduler appointment text reads 4.5:1 on the resource colour in both themes:
+   light-theme series fills are dark (white ink), dark-theme fills are light (near-black ink). */
+:root[data-theme='light'] .e-schedule .e-appointment .e-subject,
+:root[data-theme='light'] .e-schedule .e-appointment .e-time,
+:root[data-theme='light'] .e-schedule .e-event-wrap .e-subject,
+:root[data-theme='light'] .e-schedule .e-event-wrap .e-time { color: #ffffff !important; }
+:root[data-theme='dark'] .e-schedule .e-appointment .e-subject,
+:root[data-theme='dark'] .e-schedule .e-appointment .e-time,
+:root[data-theme='dark'] .e-schedule .e-event-wrap .e-subject,
+:root[data-theme='dark'] .e-schedule .e-event-wrap .e-time { color: #172033 !important; }
+
+/* A control pressed inside a panel, KPI, or filter card must not restyle that card.
+   A Kanban card keeps a visible hover border and a primary border while selected. */
+.panel-card.e-card:hover, .panel-card.e-card:active,
+.kpi-card.e-card:hover, .kpi-card.e-card:active,
+.filter-bar.e-card:hover, .filter-bar.e-card:active {
+  border-color: var(--color-sf-border-primary) !important; background: var(--app-card-bg) !important;
+}
+.e-card.filter-bar:active, .e-card.filter-bar:hover { box-shadow: var(--app-card-shadow) !important; }
+.e-kanban .e-card:hover { border-color: var(--color-sf-border-dark) !important; }
+.e-kanban .e-card.e-selection,
+.e-kanban .e-card.e-selection:hover { border-color: var(--color-sf-primary) !important; }
+.e-card .e-tbar-btn:active, .e-card .e-btn:active { outline: none; box-shadow: none; }
+
+/* The Syncfusion license banner (shown only when no key is registered) must not
+   cover or intercept the app's own header controls. */
+.sf-license-validation-banner { pointer-events: none; }
+.sf-license-validation-banner .sf-license-validation-close { pointer-events: auto; }
+
+/* The route indicator reserves its space and contains its spinner pane, so the
+   pane never covers the viewport while the page chunk loads. */
+.app-loading { position: relative; min-height: 120px; }
+.app-loading .e-spinner-pane { position: absolute; inset: 0; }
+
+/* The Scheduler card reserves its height before the control mounts, so the spinner
+   pane appearing and the Scheduler drawing do not reflow the page. */
+.dispatch-card .e-card-content { min-height: 720px; }
+@media (max-width: 767px) { .dispatch-card .e-card-content { min-height: 720px; } }
+
+/* Keyboard focus is always visible, including inside Syncfusion controls that draw none
+   (Kanban cards, charts, Scheduler, Maps, ListView, Gantt cells). The theme's unlayered
+   rules beat layered utilities, so !important is required. */
+.app-shell a:focus-visible, .app-page button:focus-visible,
+.e-control:focus-visible, .e-listview .e-list-item:focus-visible,
+.e-maps:focus-visible, .e-chart:focus-visible, .e-kanban .e-card:focus-visible,
+.e-schedule:focus-visible, .e-gantt .e-rowcell:focus-visible, .e-gantt .e-headercell:focus-visible,
+.e-tab .e-tab-text:focus-visible {
+  outline: 2px solid var(--app-focus-ring) !important; outline-offset: 2px !important;
+}
+
+/* The Gantt's now-marker label reads in both themes (white on a dark pill). */
+.e-gantt .e-span-label, .e-gantt .e-event-markers .e-span-label, .e-gantt .e-event-marker .e-span-label { color: #ffffff !important; background: #172033 !important; padding: 2px 8px; border-radius: 4px; }
+
+/* Scheduler event text keeps 4.5:1 on the resource colour in both themes. */
+.e-schedule .e-event-wrap .e-subject, .e-schedule .e-subject,
+.e-schedule .e-appointment .shift-event,
+.e-schedule .e-appointment .shift-event__title,
+.e-schedule .e-appointment .shift-event__meta { color: #ffffff !important; font-weight: 650; }
+:root[data-theme='dark'] .e-schedule .e-event-wrap .e-time,
+:root[data-theme='dark'] .e-schedule .e-appointment .shift-event,
+:root[data-theme='dark'] .e-schedule .e-appointment .shift-event__title,
+:root[data-theme='dark'] .e-schedule .e-appointment .shift-event__meta { color: #172033 !important; }
+
+/* One row per crew: the resource header names the crew, specialty, and region. */
+.crew-schedule.e-schedule .e-timeline-view .e-resource-left-td { width: 196px; }
+.crew-resource { display: grid; gap: var(--sf-space-1); min-width: 0; line-height: 1.3; text-align: start; }
+/* In Day and Week the crews share one narrow column per day: each line stays on one
+   row and ends in an ellipsis; the full text is in the header's tooltip. */
+.crew-resource__name, .crew-resource__meta { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.crew-resource__name { font-size: var(--sf-text-sm); font-weight: 650; color: var(--color-sf-fg-primary); }
+.crew-resource__meta { font-size: var(--sf-text-xs); font-weight: 500; color: var(--color-sf-fg-secondary); }
+.shift-event { display: grid; gap: 1px; line-height: 1.25; overflow: hidden; padding-inline: var(--sf-space-2); align-content: center; height: 100%; }
+.shift-event__title, .shift-event__meta { font-size: var(--sf-text-xs); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Day and Week split each day into one narrow column per crew: a slimmer inset
+   leaves room for the ellipsis; the full shift is in the event's quick view. */
+.e-schedule .e-vertical-view .e-appointment .shift-event { padding-inline: 2px; }
+.e-schedule .e-vertical-view .e-appointment .e-appointment-details { padding: 2px 0; }
+.shift-quick { display: grid; gap: var(--sf-space-1); font-size: var(--sf-text-sm); line-height: 1.4; color: var(--color-sf-fg-primary); }
+.shift-quick__title { font-weight: 650; }
+
+/* Gantt bar label sits on the chart background so the now marker does not hide it. */
+.e-gantt .e-right-label-container { z-index: 6; }
+.gantt-bar-label {
+  display: inline-block; font-size: var(--sf-text-xs); font-weight: 650; white-space: nowrap;
+  color: var(--color-sf-fg-primary); background: var(--app-card-bg);
+  padding: 1px var(--sf-space-2); border-radius: var(--sf-radius-sm);
+}
+.gantt-tip { display: grid; gap: var(--sf-space-1); font-size: var(--sf-text-xs); line-height: 1.4; }
+.gantt-tip__title { font-weight: 650; }
+
+/* "+N more" overflow labels in the Scheduler read in both themes. */
+.e-schedule .e-more-indicator { color: var(--color-sf-fg-secondary) !important; font-weight: 650; }
+
+@media (prefers-reduced-motion: reduce) {
+  .app-loading__ring { animation: none; }
+}
+
+/* The event register scrolls inside its own card (Grid height + horizontal scroller),
+   so a wide column set never widens the page or shows the browser scrollbar. */
+.outage-grid-card { min-width: 0; max-width: 100%; overflow: hidden; }
+.outages-tabs.e-tab, .outages-tabs.e-tab .e-content, .outages-tabs.e-tab .e-item { min-width: 0; max-width: 100%; }
+
+/* Timeline Week: each half-hour column is 68px (an hour is 136px), wide enough for
+   "10:00 AM"; the week scrolls inside the Scheduler instead of squeezing the labels. */
+.crew-schedule.e-schedule .e-timeline-week-view .e-date-header-wrap table col,
+.crew-schedule.e-schedule .e-timeline-week-view .e-content-wrap table col { width: 68px; }

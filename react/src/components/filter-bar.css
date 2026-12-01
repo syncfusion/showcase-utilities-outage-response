@@ -1,0 +1,114 @@
+/* Filter bar (syncfusion-component-patterns.md, "Filter bar"). Component tokens from
+   bds-sales-crm.tokens.css 1.4.0; no raw values. A Syncfusion Card that only holds controls: no hover tint
+   or pressed border (design-system.md, "Interaction states"). */
+.filter-bar.e-card {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: flex-start;
+  gap: var(--sf-space-4) var(--app-filter-gap);
+  padding: var(--sf-space-3) var(--sf-space-4);
+  background: var(--app-card-bg);
+  border: 1px solid var(--app-card-border);
+  box-shadow: var(--app-card-shadow);
+}
+.filter-bar.e-card:hover,
+.filter-bar.e-card:active {
+  background: var(--app-card-bg);
+  border-color: var(--app-card-border);
+}
+/* The card theme centers every direct child. Keep the title, note, and fields
+   on the left edge of the bar. */
+.filter-bar.e-card > * {
+  justify-content: flex-start;
+  justify-items: start;
+  text-align: start;
+}
+.filter-bar__intro {
+  display: grid;
+  justify-content: start;
+  justify-items: start;
+  text-align: start;
+  gap: var(--sf-space-1);
+}
+.filter-bar__title {
+  font-weight: 650;
+  color: var(--color-sf-fg-primary);
+}
+.filter-bar__note {
+  color: var(--color-sf-fg-secondary);
+}
+.filter-field {
+  display: grid;
+  gap: var(--sf-space-1);
+  flex: 0 1 auto;
+  min-width: 0;
+}
+.filter-field__label {
+  color: var(--color-sf-fg-secondary);
+  font-weight: 600;
+}
+.filter-field--period { width: min(var(--app-filter-field-period), 100%); }
+.filter-field--select { width: min(var(--app-filter-field-select), 100%); }
+.filter-field--wide { width: min(var(--app-filter-field-wide), 100%); }
+.filter-field .e-control-wrapper { width: 100%; }
+/* The DateRangePicker's popup is appended to <body>. Tailwind 3 caps its preset list at 192px (five rows),
+   which hid "Full data" and "Custom Range" behind a scroll in executive-kpi-analytics (period-selection.md,
+   workflow 2.18.4). Show the whole short list; with the calendar open, the picker sets the list height. */
+.e-daterangepicker.e-popup .e-presets { max-height: none; }
+
+.filter-reset.e-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-2);
+  color: var(--app-filter-reset-fg);
+  border-color: var(--app-filter-reset-border);
+  font-weight: 650;
+}
+.filter-reset.e-btn:not(:disabled):hover {
+  background: var(--app-filter-chip-bg);
+  border-color: var(--app-filter-chip-fg);
+  color: var(--app-filter-reset-fg);
+}
+.filter-chip.e-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sf-space-2);
+  border: 1px solid var(--app-filter-chip-border);
+  border-radius: var(--app-filter-chip-radius);
+  background: var(--app-filter-chip-bg);
+  color: var(--app-filter-chip-fg);
+  padding: calc(var(--sf-space-2) - 2px) var(--sf-space-3);
+  font-weight: 650;
+}
+.filter-chip.e-btn:hover {
+  border-color: var(--app-filter-chip-fg);
+  background: var(--app-filter-chip-bg);
+  color: var(--app-filter-chip-fg);
+  box-shadow: inset 0 0 0 1px var(--app-filter-chip-fg);
+}
+
+/* Tablet: the title takes the row, fields share two equal columns, and Reset
+   sits on its own row so a wrap does not leave it beside a single dropdown. */
+@media (max-width: 1279px) {
+  .filter-bar.e-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: var(--sf-space-3) var(--sf-space-4);
+  }
+  .filter-bar__intro,
+  .filter-reset.e-btn { grid-column: 1 / -1; }
+  .filter-field--period,
+  .filter-field--select,
+  .filter-field--wide { width: 100%; }
+  /* A third field would sit alone in the first column. Let it use the row. */
+  .filter-bar.e-card > .filter-field:nth-child(4):last-of-type { grid-column: 1 / -1; }
+  .filter-reset.e-btn { justify-self: start; }
+}
+/* Phone: one control per row, and Reset spans the bar. */
+@media (max-width: 767px) {
+  .filter-bar.e-card { grid-template-columns: minmax(0, 1fr); }
+  .filter-reset.e-btn { width: 100%; justify-content: flex-start; }
+}
